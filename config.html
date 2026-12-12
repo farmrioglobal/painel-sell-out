@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>Painel Sell Out · configurar guia</title>
+<script src="https://res.cdn.office.net/teams-js/2.19.0/js/MicrosoftTeams.min.js"></script>
+<style>body{font-family:Arial,Helvetica,sans-serif;color:#241d1e;padding:24px;font-size:14px}</style>
+</head><body>
+<p><b>FARM · Painel de metas Sell Out</b></p>
+<p>Clique em <b>Salvar</b> para adicionar o painel como guia neste canal. Ele é atualizado todo dia às 7h.</p>
+<script>
+var URL_PAINEL = "https://farmrioglobal.github.io/painel-sell-out/";
+microsoftTeams.app.initialize().then(function () {
+  microsoftTeams.pages.config.registerOnSaveHandler(function (ev) {
+    microsoftTeams.pages.config.setConfig({
+      entityId: "painel-sell-out", suggestedDisplayName: "Painel Sell Out",
+      contentUrl: URL_PAINEL, websiteUrl: URL_PAINEL
+    }).then(function () { ev.notifySuccess(); }).catch(function (e) { ev.notifyFailure(String(e)); });
+  });
+  microsoftTeams.pages.config.setValidityState(true);
+});
+</script>
+</body></html>
